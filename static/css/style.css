@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* --- ESTILOS DE BARRA DE DESPLAZAMIENTO (SCROLLBAR) --- */
+body::-webkit-scrollbar {
+    width: 12px;
+}
+  
+body::-webkit-scrollbar-track {
+    background: #4d136c; 
+}
+  
+body::-webkit-scrollbar-thumb {
+    background-color: rgba(68, 24, 110, 0.4); 
+    border-radius: 20px; 
+    border: none;
+}
+
+/* --- ESTILOS GENERALES Y RESETEO --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    background-color: #4d136c; /* Fondo Oscuro Principal */
+    color: #F8FAFC; /* Texto Claro Principal */
+}
+
+h1, h2, p {
+    margin: 0;
+}
+
+img {
+    object-fit: contain;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* --- ENCABEZADO (HEADER) --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 2%;
+    margin-bottom: 30px;
+}
+
+.main-list {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* --- PÁGINA DE INICIO (INDEX) --- */
+.main__title {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.cards-list {
+    display: flex;
+    padding: 0 5%;
+    flex-wrap: wrap;
+    flex-direction: row;
+    gap: 20px;
+    column-gap: 50px;
+    justify-content: center;
+}
+
+/* LA TARJETA INDIVIDUAL (CORRECCIÓN AQUÍ) */
+.card {
+    width: 350px;
+    height: 500px;
+    transition: 0.2s;
+    /* CORRECCIÓN: Usar rgba para el fondo de la tarjeta si quieres transparencia */
+    background: rgba(30, 41, 59, 0.4); 
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: inherit;
+    height: inherit;
+}
+
+.card__text {
+    border-top: 1px solid rgb(255, 255, 255); /* Color de acento */
+    width: inherit;
+    display: flex;
+    padding: 50px 0 20px;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.card__title {
+    padding: 0 20px;
+    text-align: center;
+}
+.card__subtitle {
+    padding: 0 20px;
+    text-align: center;
+}
+
+.card__img {
+    padding: 30px;
+}
+
+/* Tarjeta para crear nuevo */
+.creat__link {
+    display: block;
+    width: inherit;
+    height: inherit;
+    background: url(../img/plus.svg) no-repeat;
+    background-size: 200px 200px;
+    background-position: center;
+}
+
+/* Efecto hover */
+.card--creat:hover,
+.card:hover {
+    box-shadow: 0px 4px 10px rgb(0, 0, 0); /* Sombra con color de acento */
+}
+
+/* --- FORMULARIO DE CREACIÓN (create_card.html) --- */
+.creat-form {
+    padding: 0 5%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.form__card {
+    width: 40%;
+    padding: 0 20px 20px;
+    display: flex;
+    gap: 30px;
+    flex-direction: column;
+    align-items: center;
+    background: #4d136c;
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form__inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+}
+
+.form__inputs label {
+    width: 80%;
+}
+
+/* Campos de entrada */
+.form__input {
+    background: #4d136c;
+    border-radius: 10px;
+    padding: 10px;
+    height: 30px;
+    color: #F8FAFC;
+    font: inherit;
+    border: none;
+    width: 94%;
+}
+
+.form__card label {
+    width: 80%;
+}
+
+/* Botón general del formulario */
+.form__button {
+    border: 1px solid rgb(221, 214, 179); /* Borde de acento */
+    background: #4d136c;
+    border-radius: 10px;
+    color: rgb(195, 194, 166);
+    padding: 10px;
+    font: inherit;
+    width: 200px;
+    height: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form__button:hover {
+    color: #F8FAFC;
+    background: rgb(61, 61, 61);
+}
+
+/* --- VISTA DE DETALLE (card.html) --- */
+.main {
+    padding: 0 5%;
+}
+
+.main__block {
+    background: rgba(30, 41, 59, 0.4);
+    border-radius: 20px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main__subtitle {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.main__link {
+    display: block;
+    border: 1px solid rgb(95, 162, 106);
+    background: #4d136c;
+    border-radius: 10px;
+    color: rgb(143, 155, 62);
+    padding: 15px 10px;
+    font: inherit;
+    width: 200px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.main__link:hover {
+    color: #F8FAFC;
+    background: rgb(61,61,61);
+}
+
+/* --- ESTILOS DEL GENERADOR DE PASSWORD (Nuevo) --- */
+
+.generator-container {
+    width: 94%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    color: #e6e6e6;
+    margin: 15px 0;
+}
+
+/* El numerito de la longitud (CORREGIDO EL COLOR) */
+.length-display {
+    color: rgba(234, 234, 234, 0.559); 
+    font-weight: bold;
+}
+
+.range-slider {
+    width: 100%;
+    cursor: pointer;
+}
+
+/* El input donde aparece la contraseña generada (CORREGIDO EL COLOR) */
+.input-password {
+    font-family: 'Courier New', Courier, monospace;
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* --- ESTILOS PARA LA VISTA DE TARJETA (card.html) --- */
+
+/* La contraseña en grande (CORREGIDO EL COLOR) */
+.password-big {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 2rem;
+    color: rgb(255, 255, 255); 
+    word-break: break-all;
+}
+
+.label-small {
+    color: rgb(255, 255, 255);
+    margin-bottom: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+/* Contraseña en la tarjeta de inicio (INDEX) (CORREGIDO EL COLOR) */
+.password-font {
+    font-family: 'Courier New', Courier, monospace;
+    color: rgb(255, 255, 255); 
+    font-weight: bold;
+    padding: 0 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Contraseña</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <img src="../static/img/logo.svg" alt="logo" width="30" height="30">
+        <ul class="main-list">
+            <li class="list__item">
+              <a href="/">
+                <img src="../static/img/login.svg" alt="login" width="20" height="20">
+              </a>
+        </ul>
+      </header>
+
+      <main>
+        {% block content %}
+        <form action="{{ url_for('form_create') }}" method="post" class="creat-form">
+            <div class="form__card">
+                <img class="card__img" src="../static/img/post_icon.png" width="250" height="250" alt="post_icon">
+                
+                <div class="form__inputs">
+                    <label for="title">Servicio / App:</label>
+                    <input class="form__input" type="text" name="title" id="title" placeholder="Ej: Netflix..." required>
+
+                    <div class="generator-container">
+                        <label for="length">Longitud: <span id="length-val" class="length-display">12</span></label>
+                        
+                        <input type="range" id="length" min="4" max="30" value="12" class="range-slider" oninput="document.getElementById('length-val').innerHTML = this.value">
+                        
+                        <button type="button" class="form__button" onclick="generarPassword()" style="width: 100%;">
+                            Generar Random
+                        </button>
+                    </div>
+
+                    <label for="subtitle">Contraseña:</label>
+                    <input class="form__input input-password" type="text" name="subtitle" id="password-output" placeholder="Presiona Generar..." required>
+                </div>
+
+                <button class="form__button mt-20">Guardar Password</button>
+            </div>
+        </form>
+        {% endblock %}
+      </main>
+
+      <script>
+        function generarPassword() {
+            const length = document.getElementById("length").value;
+            const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+";
+            let retVal = "";
+            for (let i = 0, n = charset.length; i < length; ++i) {
+                retVal += charset.charAt(Math.floor(Math.random() * n));
+            }
+            document.getElementById("password-output").value = retVal;
+        }
+        window.onload = generarPassword;
+      </script>
+</body>
+</html>
